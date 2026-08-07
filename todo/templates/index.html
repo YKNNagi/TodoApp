@@ -1,1 +1,45 @@
 <h1>TODOリスト🐇</h1>
+
+<form action="{% url 'create' %}" method="POST">
+    {% csrf_token %}
+
+    <h2>タスク</h2>
+    <input type="text" name="title">
+    <p>優先度</p>
+    <input type="text" name="priority">
+
+    <br>
+
+    <button type="submit">追加する</button>
+
+</form>
+
+{% for todo in todos %}
+
+{{ todo.title }}
+{{ todo.priority }}
+
+<form action="{% url 'complete' todo.id %}" method="POST">
+    {% csrf_token %}
+    {% if todo.is_completed %}
+
+        <input type="checkbox" checked disabled>
+
+    {% else %}
+
+        <input type="checkbox">
+        <button type="submit">完了にする</button>
+
+    {% endif %}
+</form>
+
+<form action="{% url 'delete' todo.id %}" method="POST">
+    {% csrf_token %}
+    
+    <button type="submit">削除する</button>
+
+</form>
+
+<br>
+
+{% endfor %}
