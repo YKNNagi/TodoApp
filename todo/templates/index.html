@@ -1,45 +1,65 @@
-<h1>TODOリスト🐇</h1>
+{% load static %}
+<link rel="stylesheet" href="{% static 'todo/style.css' %}">
 
-<form action="{% url 'create' %}" method="POST">
-    {% csrf_token %}
+<div class="page-shell">
 
-    <h2>タスク</h2>
-    <input type="text" name="title">
-    <p>優先度</p>
-    <input type="text" name="priority">
+    <header class="page-header">
+        <h1>TODOリスト🐇</h1>
+        <div class="title-line"></div>
+        <p class="subtitle">今日もひとつずつ。</p>
+    </header>
 
-    <br>
+    <section class="create-card">
+        <form action="{% url 'create' %}" method="POST">
+            {% csrf_token %}
 
-    <button type="submit">追加する</button>
+            <h2>新しいタスク</h2>
 
-</form>
+            <label>タスク</label>
+            <input type="text" name="title">
 
-{% for todo in todos %}
+            <label>優先度</label>
+            <input type="text" name="priority">
 
-{{ todo.title }}
-{{ todo.priority }}
+            <button class="add-button" type="submit">追加する</button>
+        </form>
+    </section>
 
-<form action="{% url 'complete' todo.id %}" method="POST">
-    {% csrf_token %}
-    {% if todo.is_completed %}
+    <section class="todo-list">
 
-        <input type="checkbox" checked disabled>
+        {% for todo in todos %}
 
-    {% else %}
+        <article class="todo-card {% if todo.is_completed %}is-completed{% endif %}">
 
-        <input type="checkbox">
-        <button type="submit">完了にする</button>
+            <div class="todo-main">
+                <div>
+                    <h3 class="todo-title">{{ todo.title }}</h3>
+                    <span class="priority-badge">{{ todo.priority }}</span>
+                </div>
 
-    {% endif %}
-</form>
+                <form action="{% url 'complete' todo.id %}" method="POST">
+                    {% csrf_token %}
 
-<form action="{% url 'delete' todo.id %}" method="POST">
-    {% csrf_token %}
-    
-    <button type="submit">削除する</button>
+                    {% if todo.is_completed %}
+                        <input type="checkbox" checked disabled>
+                    {% else %}
+                        <input type="checkbox">
+                        <button class="complete-button" type="submit">
+                            完了にする
+                        </button>
+                    {% endif %}
+                </form>
+            </div>
 
-</form>
+            <form action="{% url 'delete' todo.id %}" method="POST">
+                {% csrf_token %}
+                <button class="delete-button" type="submit">削除する</button>
+            </form>
 
-<br>
+        </article>
 
-{% endfor %}
+        {% endfor %}
+
+    </section>
+
+</div>
