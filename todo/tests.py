@@ -38,3 +38,5 @@ class TodoTest(TestCase):
         todo.delete()
 
         self.assertEqual(Todo.objects.count(),0)
+
+    

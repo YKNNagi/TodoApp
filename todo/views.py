@@ -1,5 +1,6 @@
 from django.shortcuts import render,redirect
 from .models import Todo
+from .forms import TodoForm
 
 def index(request):
     todos = Todo.objects.all()
@@ -7,8 +8,6 @@ def index(request):
     context = {
         "todos" : todos,
     }
-
-
 
     return render(request,"index.html",context)
 
@@ -20,13 +19,11 @@ def complete(request, todo_id):
     return redirect("index")
 
 def create(request):
-    title = request.POST["title"]
-    priority = request.POST["priority"]
 
-    Todo.objects.create(
-        title=title,
-        priority=priority,
-    )
+    form = TodoForm(request.POST)
+
+    if form.is_valid():
+        form.save()
 
     return redirect("index")
 
