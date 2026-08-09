@@ -2,6 +2,14 @@ from django import forms
 from .models import Todo
 
 class TodoForm(forms.ModelForm):
+
+    title = forms.CharField(
+        error_messages={
+            "required": "タイトルを入力してください。"
+        }
+    )
+
+
     class Meta:
         model = Todo
         fields = ["title","priority"]

@@ -18,9 +18,21 @@
             <label>タスク</label>
             <input type="text" name="title">
 
+            {% if form.title.errors %}
+                <div class="form-error">
+                    {{ form.title.errors }}
+                </div>
+            {% endif %}
+
             <label>優先度</label>
             <input type="text" name="priority">
 
+            {% if form.priority.errors %}
+                <div class="form-error">
+                    {{ form.priority.errors }}
+                </div>
+            {% endif %}
+            
             <button class="add-button" type="submit">追加する</button>
         </form>
     </section>
