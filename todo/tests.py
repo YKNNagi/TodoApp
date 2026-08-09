@@ -1,5 +1,6 @@
 from django.test import TestCase
 from .models import Todo
+from .forms import TodoForm
 
 # Create your tests here.
 class TodoTest(TestCase):
@@ -39,4 +40,33 @@ class TodoTest(TestCase):
 
         self.assertEqual(Todo.objects.count(),0)
 
-    
+    def test_invalid_priority(self):
+        form = TodoForm(data={
+            "title": "Pythonを勉強する",
+            "priority": "超高",
+        })
+
+        self.assertFalse(form.is_valid())
+        self.assertEqual(Todo.objects.count(), 0)
+        self.assertIn("priority", form.errors)
+
+    def test_invalid_title(self):
+        form = TodoForm(data={
+            "title" : "",
+            "priority" : "低"
+        })
+
+        self.assertFalse(form.is_valid())
+        self.assertEqual(Todo.objects.count(), 0)
+        self.assertIn("title", form.errors)
+
+    def test_invalid_title_and_priority(self):
+        form = TodoForm(data={
+            "title" : "",
+            "priority" : "超高"
+        })
+
+        self.assertFalse(form.is_valid())
+        self.assertEqual(Todo.objects.count(), 0)
+        self.assertIn("title", form.errors)
+        self.assertIn("priority", form.errors)
